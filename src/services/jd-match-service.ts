@@ -15,10 +15,16 @@ export interface JdMatchResult {
   roleFit: string;
 }
 
-const ENDPOINT = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/jd-match`;
-const AUTH = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+import { isSupabaseConfigured } from '@/integrations/supabase/client';
+
+const ENDPOINT = `${import.meta.env.VITE_SUPABASE_URL ?? ''}/functions/v1/jd-match`;
+const AUTH = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) ?? '';
 
 export async function matchJobDescription(jd: string, signal?: AbortSignal): Promise<JdMatchResult> {
+  if (!isSupabaseConfigured) {
+    throw new Error('JD Match requires Supabase Edge Functions configured in .env (see .env.example).');
+  }
+
   const r = await fetch(ENDPOINT, {
     method: "POST",
     headers: {

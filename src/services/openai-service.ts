@@ -1,5 +1,5 @@
 // Calls the secure backend `chat` Edge Function. No API keys live in the browser.
-import { supabase } from '@/integrations/supabase/client';
+import { supabase, isSupabaseConfigured } from '@/integrations/supabase/client';
 
 interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
@@ -28,6 +28,14 @@ export interface ChatResult {
 }
 
 export async function getChatCompletion(messages: ChatMessage[]): Promise<ChatResult> {
+  if (!isSupabaseConfigured) {
+    return {
+      content: 'Live chat requires Supabase Edge Functions configured in `.env` (see `.env.example`). Meanwhile, feel free to explore Projects, Experience, Certificates, or email snvvs369@gmail.com.',
+      citations: [],
+      webSources: [],
+    };
+  }
+
   try {
     const { data, error } = await supabase.functions.invoke('chat', { body: { messages } });
     if (error) throw error;

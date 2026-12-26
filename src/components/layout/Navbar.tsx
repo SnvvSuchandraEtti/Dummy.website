@@ -392,12 +392,12 @@ const Navbar: React.FC = () => {
       initial={{ y: -100 }}
       animate={{ y: isVisible ? 0 : -100 }}
       transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-      style={isHomePage ? { 
+      style={(isHomePage ? {
         '--nav-layout-progress': progress,
-        '--nav-bg-progress': progress 
-      } as any : {
-        '--nav-layout-progress': 0
-      } as any}
+        '--nav-bg-progress': progress,
+      } : {
+        '--nav-layout-progress': 0,
+      }) as React.CSSProperties}
       className="fixed top-0 inset-x-0 z-50 pointer-events-none"
     >
       {/* Floating container */}

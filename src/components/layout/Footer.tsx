@@ -36,7 +36,6 @@ const socials = [
 
 const contactDetails = [
   { label: 'Email', value: 'snvvs369@gmail.com', href: 'mailto:snvvs369@gmail.com', external: false },
-  { label: 'Phone', value: '+91 7989 635 988', href: 'tel:+917989635988', external: false },
   { label: 'All links', value: 'linktr.ee/snvvs369', href: 'https://linktr.ee/snvvs369', external: true },
 ] as const;
 
