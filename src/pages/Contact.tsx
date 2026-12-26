@@ -15,13 +15,12 @@ import {
   Loader2,
   ArrowUpRight,
   MapPin,
-  Phone,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Navbar from '@/components/layout/Navbar';
 import SEO from '@/components/seo/SEO';
 import PageTransition from '@/components/ui/PageTransition';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase, isSupabaseConfigured } from '@/integrations/supabase/client';
 import { ImageWithSkeleton } from '@/components/ui/ImageWithSkeleton';
 import { SplineSceneBasic } from '@/components/ui/SplineDemo';
 import contactPortraitAsset from '@/assets/profile/suchandra-contact-portrait.jpg.asset.json';
@@ -234,8 +233,12 @@ const Contact: React.FC = () => {
         }
       }
 
-      // 2. Fallback to Supabase Edge Function
+      // 2. Fallback to Supabase Edge Function (if configured)
       if (!delivered) {
+        if (!isSupabaseConfigured) {
+          toast.error('No email backend is configured in this local preview. Please email snvvs369@gmail.com directly or copy .env.example to .env.');
+          return;
+        }
         const { error } = await supabase.functions.invoke('send-contact-gmail', {
           body: {
             name: parsed.data.name,
@@ -248,15 +251,17 @@ const Contact: React.FC = () => {
       }
 
       // 3. Background log to sheets (non-blocking)
-      supabase.functions
-        .invoke('log-contact-to-sheets', {
-          body: {
-            name: parsed.data.name,
-            email: parsed.data.email,
-            message: parsed.data.message,
-          },
-        })
-        .catch((e) => console.warn('Sheets backup failed (non-blocking)', e));
+      if (isSupabaseConfigured) {
+        supabase.functions
+          .invoke('log-contact-to-sheets', {
+            body: {
+              name: parsed.data.name,
+              email: parsed.data.email,
+              message: parsed.data.message,
+            },
+          })
+          .catch((e) => console.warn('Sheets backup failed (non-blocking)', e));
+      }
 
       // Success UI state
       toast.success("Message sent — I'll reply soon.");
@@ -524,12 +529,6 @@ const Contact: React.FC = () => {
                       value={RECIPIENT_EMAIL}
                       href={`mailto:${RECIPIENT_EMAIL}`}
                       icon={<Mail className="h-4 w-4" aria-hidden="true" />}
-                    />
-                    <ContactRow
-                      label="Phone"
-                      value="+91 7989635988"
-                      href="tel:+917989635988"
-                      icon={<Phone className="h-4 w-4" aria-hidden="true" />}
                     />
                     <ContactRow
                       label="Location"
