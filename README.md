@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="screenshots/hero-banner.svg" alt="Portfolio v3 Snapshot" width="100%" />
+</p>
+
 # Suchandra Etti — Portfolio (`Dummy.website`)
 
 The fullest, most recent version among the three Lovable portfolio snapshots in this account (`Dummy.SuchandraEtti` → `Dummy.Portfolio` → **`Dummy.website`**), featuring project case studies, real certificate PDF previews, resume viewing, optional ambient section audio, and optional Supabase Edge Function integrations.

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Portfolio v3 Snapshot — Strongest Lovable Portfolio with Certificates &amp; Vitest Tests">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c1618"/>
+      <stop offset="100%" stop-color="#132226"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0.82" cy="0.28" r="0.46">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="260" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="260" rx="18" fill="url(#g1)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="17.25" fill="none" stroke="#26434a" stroke-width="1.5"/>
+
+  <rect x="60" y="44" width="251" height="28" rx="14" fill="#14b8a6" fill-opacity="0.14" stroke="#14b8a6" stroke-opacity="0.42"/>
+  <circle cx="78" cy="58" r="4" fill="#14b8a6"/>
+  <text x="92" y="62.5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="1" fill="#99f6e4">PORTFOLIO SNAPSHOT (BEST)</text>
+
+  <text x="60" y="130" font-family="Segoe UI,system-ui,-apple-system,Roboto,sans-serif" font-size="48" font-weight="800" letter-spacing="-1.1" fill="#f8fafc">Portfolio v3 Snapshot</text>
+  <text x="60" y="169" font-family="Segoe UI,system-ui,-apple-system,Roboto,sans-serif" font-size="19" font-weight="500" fill="#cbd5e1">Strongest Lovable Portfolio with Certificates &amp; Vitest Tests</text>
+
+  <rect x="60" y="198" width="52" height="4" rx="2" fill="#14b8a6"/>
+  <rect x="118" y="198" width="18" height="4" rx="2" fill="#f59e0b"/>
+  <text x="150" y="205" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#94a3b8">React · TypeScript · Vite · Tailwind · 6/6 Tests</text>
+
+  <g transform="translate(940, 46)">
+    <rect x="0" y="0" width="204" height="168" rx="16" fill="#0d131a" fill-opacity="0.72" stroke="#14b8a6" stroke-opacity="0.35" stroke-width="1.4"/>
+    <text x="102" y="82" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="38" font-weight="800" fill="#14b8a6">6/6</text>
+    <line x1="34" y1="100" x2="170" y2="100" stroke="#26434a" stroke-width="1.2"/>
+    <text x="102" y="124" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="1" fill="#e2e8f0">VITEST PASSING</text>
+    <text x="102" y="144" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#94a3b8">NO-.ENV FALLBACK</text>
+  </g>
+</svg>
